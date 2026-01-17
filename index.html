@@ -1,0 +1,1552 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kerangka Modul Pembelajaran</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Crimson Text', 'Georgia', serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      color: #2c3e50;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    .app-container {
+      display: flex;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 280px;
+      background: #34495e;
+      color: #ecf0f1;
+      overflow-y: auto;
+      padding: 24px 0;
+      box-shadow: 4px 0 12px rgba(0,0,0,0.15);
+    }
+
+    .sidebar-title {
+      font-size: 20px;
+      font-weight: 700;
+      padding: 0 24px 20px;
+      border-bottom: 2px solid #2c3e50;
+      margin-bottom: 20px;
+      color: #ecf0f1;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-item {
+      padding: 14px 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+      font-size: 15px;
+    }
+
+    .nav-item:hover {
+      background: #2c3e50;
+      border-left-color: #3498db;
+    }
+
+    .nav-item.active {
+      background: #2c3e50;
+      border-left-color: #3498db;
+      font-weight: 600;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 48px 64px;
+      background: #ffffff;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.4s ease-in;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    .page-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 3px solid #3498db;
+    }
+
+    .section-subtitle {
+      font-size: 24px;
+      font-weight: 600;
+      color: #34495e;
+      margin-top: 32px;
+      margin-bottom: 20px;
+    }
+
+    .text-placeholder {
+      background: #f8f9fa;
+      border-left: 4px solid #95a5a6;
+      padding: 16px 20px;
+      margin: 16px 0;
+      color: #7f8c8d;
+      font-style: italic;
+      border-radius: 4px;
+    }
+
+    .text-placeholder-kh {
+      background: #ffffff;
+      border: 4px solid #ffffff;
+      padding: 16px 20px;
+      margin: 16px 0;
+      color: #7f8c8d;
+      font-style: italic;
+      border-radius: 4px;
+    }
+
+    /* Lists */
+    .list-vertical, .list-bullet, .list-numbered {
+      margin: 20px 0;
+      padding-left: 0;
+    }
+
+    .list-vertical li, .list-bullet li {
+      background: #f8f9fa;
+      padding: 14px 20px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      border-left: 4px solid #3498db;
+      list-style: none;
+    }
+
+    .list-numbered {
+      counter-reset: item;
+      list-style: none;
+    }
+
+    .list-numbered li {
+      background: #f8f9fa;
+      padding: 14px 20px 14px 56px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      border-left: 4px solid #3498db;
+      position: relative;
+    }
+
+    .list-numbered li::before {
+      content: counter(item);
+      counter-increment: item;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #3498db;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .nested-list {
+      margin-top: 12px;
+      padding-left: 24px;
+    }
+
+    .nested-list li {
+      background: #e9ecef;
+      border-left-color: #95a5a6;
+    }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      margin: 24px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    th {
+      background: #34495e;
+      color: white;
+      padding: 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    td {
+      padding: 16px;
+      border-bottom: 1px solid #e9ecef;
+      color: #7f8c8d;
+      font-style: italic;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f8f9fa;
+    }
+
+
+
+.nav-hover {
+  cursor: pointer;
+  padding: 8px 12px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-hover:hover {
+  background-color: #f2f2f2;
+  color: #000000;
+}
+
+.nav-item.active {
+  background-color: #333;
+  color: #fff;
+  font-weight: 600;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 220px;
+      }
+
+      .main-content {
+        padding: 32px 24px;
+      }
+
+      .page-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-container"><!-- Sidebar Navigation -->
+   <nav class="sidebar">
+    <div class="sidebar-title">
+     Navigasi
+    </div>
+    <ul class="nav-list" id="navList">
+     <li class="nav-item active" data-page="1">Beranda</li>
+     <li class="nav-item" data-page="2">Informasi Umum</li>
+     <li class="nav-item" data-page="3">Analisis CP</li>
+     <li class="nav-item" data-page="4">Tujuan Pembelajaran</li>
+     <li class="nav-item" data-page="5">Profil Peserta Didik</li>
+     <li class="nav-item" data-page="6">Profil Pelajar Pancasila</li>
+     <li class="nav-item" data-page="7">Materi Pembelajaran</li>
+     <li class="nav-item" data-page="8">Model &amp; Metode</li>
+     <li class="nav-item" data-page="9">Media &amp; Sumber Belajar</li>
+     <li class="nav-item" data-page="10">Langkah Pembelajaran</li>
+     <li class="nav-item" data-page="11">Asesmen Pembelajaran</li>
+     <li class="nav-item" data-page="12">Refleksi Guru</li>
+     <li class="nav-item" data-page="13">Tindak Lanjut</li>
+     <li class="nav-item" data-page="14">Program Berkelanjutan</li>
+     <li class="nav-item" data-page="15">Lampiran</li>
+    </ul>
+   </nav><!-- Main Content -->
+   <main class="main-content"><!-- HALAMAN 1: BERANDA -->
+    <section class="page active" id="page-1">
+     <h1 class="page-title" id="mainTitle">PORTOFOLIO DESAIN PEMBELAJARAN PAI</h1>
+     <h2 class="section-subtitle" id="subtitle">Moderasi Beragama dalam Konteks Keberagaman Indonesia</h2>
+     <ul class="list-vertical">
+<li class="nav-item nav-hover" data-page="2">Informasi Umum</li>
+<li class="nav-item nav-hover" data-page="3">Analisis CP</li>
+<li class="nav-item nav-hover" data-page="4">Tujuan Pembelajaran</li>
+<li class="nav-item nav-hover" data-page="5">Profil Peserta Didik</li>
+<li class="nav-item nav-hover" data-page="6">Profil Pelajar Pancasila</li>
+<li class="nav-item nav-hover" data-page="7">Materi Pembelajaran</li>
+<li class="nav-item nav-hover" data-page="8">Model & Metode</li>
+<li class="nav-item nav-hover" data-page="9">Media & Sumber Belajar</li>
+<li class="nav-item nav-hover" data-page="10">Langkah Pembelajaran</li>
+<li class="nav-item nav-hover" data-page="11">Asesmen Pembelajaran</li>
+<li class="nav-item nav-hover" data-page="12">Refleksi Guru</li>
+<li class="nav-item nav-hover" data-page="13">Tindak Lanjut</li>
+<li class="nav-item nav-hover" data-page="14">Program Berkelanjutan</li>
+<li class="nav-item nav-hover" data-page="15">Lampiran</li>
+
+     </ul>
+    </section><!-- HALAMAN 2: INFORMASI UMUM -->
+    <section class="page" id="page-2">
+     <h1 class="page-title">Informasi Umum</h1>
+     <div class="table-container">
+      <table>
+       <thead>
+        <tr>
+         <th>Elemen</th>
+         <th>Rincian</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Nama</td>
+         <td>Muhammad Shofiyyulloh</td>
+        </tr>
+        <tr>
+         <td>Program</td>
+         <td>Program Pendidikan</td>
+        </tr>
+        <tr>
+         <td>Bidang Studi</td>
+         <td>Pendidikan Agama Islam (PAI)</td>
+        </tr>
+        <tr>
+         <td>Satuan Pendidikan</td>
+         <td>Madrasah Aliyah</td>
+        </tr>
+        <tr>
+         <td>Kelas/Fase</td>
+         <td>Kelas XI / Fase F</td>
+        </tr>
+        <tr>
+         <td>Materi</td>
+         <td>Moderasi Beragama dalam Konteks Keberagaman Indonesia</td>
+        </tr>
+        <tr>
+         <td>Alokasi Waktu</td>
+         <td>2 x 60 Menit</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section><!-- HALAMAN 3: ANALISIS CP -->
+    <section class="page" id="page-3">
+     <h1 class="page-title">Analisis Capaian Pembelajaran (CP)</h1>
+     <div class="text-placeholder">
+      Berdasarkan Keputusan Kepala Badan Standar, Kurikulum, dan Asesmen Pendidikan Nomor 033/H/KR/2024, Capaian Pembelajaran PAI Fase F menekankan:<br>
+        <br>Peserta didik mampu menganalisis dan mengevaluasi konsep moderasi beragama dalam Islam, memahami prinsip-prinsip toleransi dan kerukunan umat beragama, serta mengimplementasikan nilai-nilai Islam rahmatan lil 'alamin dalam konteks kehidupan berbangsa dan bernegara di Indonesia yang majemuk.
+     </div>
+
+    </section><!-- HALAMAN 4: TUJUAN PEMBELAJARAN -->
+    <section class="page" id="page-4">
+     <h1 class="page-title">Tujuan Pembelajaran</h1>
+     <ol class="list-numbered">
+      <li>Menganalisis konsep wasathiyyah (moderasi) dalam Islam berdasarkan dalil Al-Qur'an dan Hadis.</li>
+      <li>Mengevaluasi praktik moderasi beragama dalam konteks keberagaman masyarakat Indonesia.</li>
+      <li>Mengidentifikasi indikator sikap moderat dan ekstrem dalam beragama.</li>
+      <li>Merancang solusi konkret untuk mempromosikan moderasi beragama di lingkungan sekolah dan masyarakat.</li>
+      <li>Menunjukkan sikap toleran, terbuka, dan menghargai perbedaan sebagai implementasi moderasi beragama.</li>
+     </ol>
+
+    </section><!-- HALAMAN 5: PROFIL PESERTA DIDIK -->
+    <section class="page" id="page-5">
+     <h1 class="page-title">Profil Peserta Didik</h1>
+     <h2 class="section-subtitle">Karakteristik Kognitif:</h2>
+     <ul class="list-bullet">
+      <li>Usia 16-17 tahun (tahap operasional formal)</li>
+      <li>Mampu berpikir abstrak, logis, dan sistematis</li>
+      <li>Dapat menganalisis isu-isu kompleks dan multidimensional</li>
+      <li>Memiliki kemampuan berpikir kritis dan reflektif</li>
+     </ul>
+     <h2 class="section-subtitle">Karakteristik Sosio-Emosional:</h2>
+     <ul class="list-bullet">
+      <li>Membentuk identitas pribadi dan keagamaan</li>
+      <li>Sensitif terhadap isu-isu sosial dan keadilan</li>
+      <li>Membutuhkan ruang diskusi dan dialog terbuka</li>
+      <li>Rentan terhadap pengaruh ideologi radikal (perlu pendampingan)</li>
+     </ul>
+     <h2 class="section-subtitle">Gaya Belajar:</h2>
+     <ul class="list-bullet">
+      <li>Preferensi pembelajaran kolaboratif dan diskusi</li>
+      <li>Responsif terhadap media digital dan kasus kontemporer</li>
+      <li>Memerlukan pembelajaran yang relevan dengan kehidupan nyata</li>
+     </ul>
+
+    </section><!-- HALAMAN 6: PROFIL PELAJAR PANCASILA -->
+    <section class="page" id="page-6">
+     <h1 class="page-title">Profil Pelajar Pancasila</h1>
+     <h2 class="section-subtitle">Beriman, Bertakwa kepada Tuhan YME, dan Berakhlak Mulia</h2>
+     <ul class="list-bullet">
+      <li>Memahami Islam sebagai agama moderat dan rahmatan lil 'alamin</li>
+      <li>Menghargai martabat manusia sebagai ciptaan Allah</li>
+     </ul>
+     <h2 class="section-subtitle">Berkebinekaan Global</h2>
+     <ul class="list-bullet">
+      <li>Menghargai keberagaman agama, budaya, dan suku bangsa</li>
+      <li>Memahami dan mengapresiasi perbedaan sebagai sunnatullah</li>
+     </ul>
+     <h2 class="section-subtitle">Bernalar Kritis</h2>
+     <ul class="list-bullet">
+      <li>Menganalisis fenomena radikalisme dan ekstremisme</li>
+      <li>Mengevaluasi informasi keagamaan secara objektifItem 2</li>
+     </ul>
+     <h2 class="section-subtitle">Bergotong Royong</h2>
+     <ul class="list-bullet">
+      <li>Berkolaborasi dalam keberagaman</li>
+      <li>Membangun dialog antarumat beragama</li>
+     </ul>
+     <h2 class="section-subtitle">Mandiri</h2>
+     <ul class="list-bullet">
+      <li>Mengambil keputusan beragama yang moderat dan rasional</li>
+     </ul>
+
+    </section><!-- HALAMAN 7: MATERI PEMBELAJARAN -->
+    <section class="page" id="page-7">
+     <h1 class="page-title">Materi Pembelajaran</h1>
+     <ul class="list-bullet">
+      <li>A. Konsep Moderasi Beragama (Wasathiyyah) 
+          <ol>
+            <li style="border-left: none;">1. Pengertian Wasathiyyah
+              <ol>
+                <li style="border-left: none;">a. <strong>Bahasa:</strong> pertengahan, adil, pilihan terbaik</li>
+                <li style="border-left: none;">b. <strong>Istilah:</strong> sikap seimbang dalam memahami dan mengamalkan ajaran Islam</li>
+              </ol>
+            </li>
+
+            <li style="border-left: none;">2. Landasan Teologis
+              <ol>
+                <li style="border-left: none;">a. Al-Qur’an
+                  <ul>
+                    <li style="border-left: none;">
+                      <strong>QS. Al-Baqarah [2]: 143</strong><br>
+                      وَكَذٰلِكَ جَعَلْنٰكُمْ اُمَّةً وَّسَطًا<br>
+                      <em>“Wa kadzâlika ja‘alnâkum ummataw wasatha…”</em><br>
+                      “Dan demikian pula Kami telah menjadikan kamu umat pertengahan…”
+                    </li>
+
+                    <li style="border-left: none;">
+                      <strong>QS. Al-Furqan [25]: 67</strong><br>
+                      وَالَّذِيْنَ اِذَآ اَنْفَقُوْا لَمْ يُسْرِفُوْا وَلَمْ يَقْتُرُوْا وَكَانَ بَيْنَ ذٰلِكَ قَوَامًا<br>
+                      <em>“walladzîna idzâ anfaqû…”</em><br>
+                      “Dan apabila mereka berinfak tidak berlebihan dan tidak kikir…”
+                    </li>
+                  </ul>
+                </li>
+
+                <li style="border-left: none;">b. Hadits
+                  <ul>
+                    <li style="border-left: none;"><strong>HR. Bukhari dari Anas bin Malik </strong><br>
+                      يَسِّرُوا وَلاَ تُعَسِّرُوا، وَبَشِّرُوا وَلاَ تُنَفِّرُوا <br>
+                      <em>“Permudahlah dan jangan persulit…”</em></li>
+                    <li style="border-left: none;"><strong>HR. Ahmad dari Abu Hurairah </strong><br>
+                      إِنَّ الدِّينَ يُسْرٌ، وَلَنْ يُشَادَّ الدِّينَ أَحَدٌ إِلاَّ غَلَبَهُ، فَسَدِّدُوا وَقَارِبُوا وَأَبْشِرُوا
+                      <br>
+                      <em>“Sesungguhnya agama ini mudah…”</em></li>
+                  </ul>
+                </li>
+              </ol>
+            </li>
+          </ol>
+       </li>
+
+      <li>B. Prinsip-Prinsip Moderasi Beragama  
+       <ul class="nested-list">
+        <li>Tawassuth (mengambil jalan tengah)</li>
+        <li>Tawazun (berkeseimbangan)</li>
+        <li>I'tidal (lurus dan tegas)</li>
+        <li>Tasamuh (toleransi)</li>
+        <li>Musawah (egalitarian)</li>
+        <li>Syura (musyawarah)</li>
+        <li>Ishlah (reformasi)</li>
+        <li>Aulawiyah (prioritas)</li>
+        <li>Tathawwur wa Ibtikar (dinamis dan inovatif)</li>
+        <li>Tahadhdhur (berkeadaban)</li>
+       </ul></li>
+      <li>C. Indikator Moderasi Beragama
+        <ul class="nested-list">
+        <li>Komitmen kebangsaan</li>
+        <li>Toleransi</li>
+        <li>Anti-kekerasan</li>
+        <li>Akomodatif terhadap budaya lokal</li>
+       </ul></li>
+      <li>D. Moderasi Beragama dalam Konteks Indonesia
+        <ul class="nested-list">
+        <li>Nilai-nilai Pancasila dan Islam wasathiyyah</li>
+        <li>Peran Nahdlatul Ulama (NU) dan Muhammadiyah dalam moderasi</li>
+        <li>Toleransi dalam sejarah Islam Nusantara</li>
+        <li>Konsep "Islam Nusantara" sebagai implementasi moderasi</li>
+       </ul></li>
+      <li>E. Bahaya Ekstremisme dan Radikalisme
+        <ul class="nested-list">
+        <li>Definisi dan karakteristik</li>
+        <li>Dampak terhadap persatuan bangsa</li>
+        <li>Cara mengenali paham radikal</li>
+        <li>Literasi digital dalam konteks konten keagamaan</li>
+       </ul></li>
+     </ul>
+    </section><!-- HALAMAN 8: MODEL & METODE -->
+    <section class="page" id="page-8">
+     <h1 class="page-title">Model, Pendekatan, dan Metode</h1>
+     <div class="table-container">
+      <table>
+       <thead>
+        <tr>
+         <th>Komponen</th>
+         <th>Pilihan</th>
+         <th>Rasional</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Pendekatan</td>
+         <td>Saintifik & Kontekstual</td>
+         <td>Mengembangkan keterampilan abad 21: mengamati, menanya, mengumpulkan informasi, mengasosiasi, mengomunikasikan</td>
+        </tr>
+        <tr>
+         <td>Model</td>
+         <td>Problem Based Learning (PBL)</td>
+         <td>Melatih peserta didik menganalisis isu-isu kontemporer tentang radikalisme dan moderasi beragama</td>
+        </tr>
+        <tr>
+         <td>Metode</td>
+         <td>
+          <ol style="list-style: decimal;">
+            <li>Diskusi kelompok</li>
+            <li>Studi kasus</li>
+            <li>Analisis teks (Al-Qur'an & Hadis)</li>
+            <li>Presentasi</li>
+            <li>Tanya jawab kritis</li>
+          </ol>
+         </td>
+         <td>Mendorong partisipasi aktif dan berpikir kritis</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section><!-- HALAMAN 9: MEDIA & SUMBER BELAJAR -->
+    <section class="page" id="page-9">
+     <h1 class="page-title">Media dan Sumber Belajar</h1>
+     <h2 class="section-subtitle">Media Pembelajaran</h2>
+     <ul class="list-bullet">
+      <li>Slide Presentasi (PowerPoint/Canva)
+        <ul class="nested-list">
+        <li>Infografis prinsip moderasi beragama</li>
+        <li>Kutipan Al-Qur'an dan Hadis dengan terjemahan</li>
+       </ul></li>
+      <li>Video Pembelajaran (10-15 menit)
+        <ul class="nested-list">
+        <li>Video moderasi beragama dari Kemenag RI</li>
+        <li>Testimoni tokoh agama moderat (NU, Muhammadiyah)</li>
+       </ul></li>
+      <li>Lembar Kerja Peserta Didik (LKPD)
+        <ul class="nested-list">
+        <li>Analisis kasus radikalisme</li>
+        <li>Worksheet indikator moderasi beragama</li>
+       </ul></li>
+      <li>Platform Digital
+        <ul class="nested-list">
+        <li>Google Classroom/Microsoft Teams untuk diskusi</li>
+        <li>Mentimeter untuk polling interaktif</li>
+       </ul></li>
+     </ul>
+     <h2 class="section-subtitle">Sumber Belajar</h2>
+     <ul class="list-bullet">
+      <li>Sumber Primer
+        <ul class="nested-list">
+        <li>Al-Qur'an dan Terjemahannya, Kementerian Agama RI (2019)</li>
+        <li>Hadits (Maktabah Syamilah)</li>
+       </ul></li>
+      <li>Sumber Sekunder
+        <ul class="nested-list">
+        <li>Kementerian Agama RI. (2019). Moderasi Beragama. Jakarta: Badan Litbang dan Diklat Kemenag RI.</li>
+        <li>Quraish Shihab, M. (2019). Wasathiyyah: Wawasan Islam tentang Moderasi Beragama. Jakarta: Lentera Hati.</li>
+        <li>Azra, Azyumardi. (2020). Moderasi Islam di Indonesia. Jakarta: Kencana.</li>
+        <li>Buku PAI dan Budi Pekerti SMA Kelas XI Kurikulum Merdeka, Kemendikbudristek (2021)</li>
+        <li>Misrawi, Zuhairi. (2010). Al-Quran Kitab Toleransi. Jakarta: Pustaka Oasis.</li>
+       </ul></li>
+     </ul>
+    </section><!-- HALAMAN 10: LANGKAH PEMBELAJARAN -->
+    <section class="page" id="page-10">
+     <h1 class="page-title">Langkah-Langkah Pembelajaran</h1>
+     <h2 class="section-subtitle">Pendahuluan (20 Menit)</h2>
+     <div class="table-container">
+      <table>
+       <thead>
+        <tr>
+         <th>Tahap</th>
+         <th>Aktivitas Guru</th>
+         <th>Aktivitas Peserta Didik</th>
+         <th>Alokasi</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Pembukaan</td>
+         <td>
+          <ul style="list-style: decimal;">
+          <li>Memberi salam dan memimpin doa</li>
+          <li>Mengecek kehadiran</li>
+          <li>Menyiapkan kondisi pembelajaran</li>
+          </ul>
+         </td>
+         <td>
+          <ul style="list-style: decimal;">
+          <li>Menjawab salam dan berdoa</li>
+          <li>Mengkondisikan diri</li>
+          </ul>
+         </td>
+         <td>5 Menit</td>
+        </tr>
+        <tr>
+         <td>Apersepsi</td>
+         <td>
+          <ul style="list-style: decimal;">
+          <li>Menayangkan video singkat (3-4 menit) tentang keberagaman agama di Indonesia</li>
+          <li>Mengajukan pertanyaan pemantik: <br>
+          <blockquote><q>Mengapa Indonesia dengan keberagamannya tetap rukun?</q></blockquote>
+          <blockquote><q>Apa peran agama dalam menjaga persatuan?</q></blockquote></li>
+          </ul>
+         </td>
+         <td>
+          <ul style="list-style: decimal;">
+          <li>Mengamati video</li>
+          <li>Menjawab pertanyaan dengan beragam perspektif</li>
+          <li>Berbagi pengalaman hidup dalam keberagaman</li>
+          </ul>
+         </td>
+         <td>10 Menit</td>
+        </tr>
+        <tr>
+         <td>Orientasi</td>
+         <td>
+          <ul style="list-style: decimal;">
+          <li>Menyampaikan tujuan pembelajaran</li>
+          <li>Menjelaskan aktivitas yang akan dilakukan</li>
+          <li>Membagi kelas menjadi 5-6 kelompok (4-5 orang/kelompok)</li>
+          </ul>
+         </td>
+         <td>
+          <ul style="list-style: decimal;">
+          <li>Memperhatikan penjelasan</li>
+          <li>Bergabung dengan kelompok</li>
+          </ul>
+          </td>
+         <td>5 Menit</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+
+     <h2 class="section-subtitle">Kegiatan Inti (80 Menit)</h2>
+     <div class="table-container">
+      <table>
+       <thead>
+        <tr style="border-bottom: solid 1px; border-color: #e9ecef;">
+         <th>Fase 1 : Orientasi Masalah (15 Menit)</th>
+         <th></th>
+        </tr>
+        <tr>
+         <th>Aktivitas Guru</th>
+         <th>Aktivitas Peserta Didik</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          <ul style="list-style: decimal; padding-left: 12px;">
+            <li>Menyajikan kasus nyata (studi kasus):
+              <ol style="list-style:disc; padding-left: 24px;">
+                <li>Kasus 1: Penolakan pembangunan rumah ibadah di suatu daerah</li>
+                <li>Kasus 2: Siswa yang mengkafirkan teman berbeda mazhab</li>
+                <li>Kasus 3: Konten media sosial yang menyebarkan kebencian atas nama agama</li>
+              </ol>
+            </li>
+            <li>Meminta setiap kelompok menganalisis satu kasus</li>
+          </ul>
+         </td>
+         <td>
+          <ul style="list-style: decimal;">
+            <li>Membaca dan memahami kasus</li>
+            <li>Mengidentifikasi masalah dalam kasus</li>
+            <li>Mencatat pertanyaan-pertanyaan kritis</li>
+          </ul>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+      <table>
+       <thead>
+        <tr style="border-bottom: solid 1px; border-color: #e9ecef;">
+         <th>Fase 2 : Mengorganisasi Peserta Didik (20 menit)</th>
+         <th></th>
+        </tr>
+        <tr>
+         <th>Aktivitas Guru</th>
+         <th>Aktivitas Peserta Didik</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          <ul style="list-style: decimal; padding-left: 12px;">
+            <li>Membagikan LKPD dengan panduan analisis:
+              <ol style="list-style:disc; padding-left: 24px;">
+                <li>Apa masalah dalam kasus ini?</li>
+                <li>Mengapa kasus ini bertentangan dengan moderasi beragama?</li>
+                <li>Dalil Al-Qur'an/Hadis yang relevan?</li>
+                <li>Solusi berdasarkan prinsip wasathiyyah?</li>
+              </ol>
+            </li>
+            <li>Membimbing kelompok merumuskan strategi analisis</li>
+          </ul>
+         </td>
+         <td>
+          <ul style="list-style: decimal;">
+            <li>Berdiskusi dalam kelompok</li>
+            <li>Membagi tugas
+              <ol  style="list-style:disc; padding-left: 12px;">
+                <li>Pencari dalil</li>
+                <li>Penganalisis kasus</li>
+                <li>Perancang solusi</li>
+                <li>Penyusun presentasi</li>
+              </ol>
+            </li>
+            <li>Menggunakan Al-Qur'an dan sumber belajar</li>
+          </ul>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+      <table>
+       <thead>
+        <tr style="border-bottom: solid 1px; border-color: #e9ecef;">
+         <th>Fase 3 : Membimbing Penyelidikan (25 menit)</th>
+         <th></th>
+        </tr>
+        <tr>
+         <th>Aktivitas Guru</th>
+         <th>Aktivitas Peserta Didik</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          <ul style="list-style: decimal; padding-left: 12px;">
+            <li>Berkeliling memfasilitasi diskusi kelompok</li>
+            <li>Memberikan scaffolding dengan pertanyaan pengarah:
+              <blockquote><q>Ayat mana yang menjelaskan sikap moderat?</q></blockquote>
+              <blockquote><q>Bagaimana NU/Muhammadiyah menyikapi ini?</q></blockquote>
+            </li>
+            <li>Memastikan penggunaan sumber kredibel</li>
+            <li>Mendorong analisis kritis</li>
+          </ul>
+         </td>
+         <td>
+          <ul style="list-style: decimal;">
+            <li>Mengumpulkan informasi dari berbagai sumber:
+                <ol style="list-style:disc; padding-left: 12px;">
+                <li>Al-Qur'an & Hadis</li>
+                <li>Buku moderasi beragama</li>
+                <li>Artikel kredibel</li>
+              </ol>
+            </li>
+            <li>Mengasosiasikan kasus dengan konsep wasathiyyah</li>
+            <li>Merumuskan argumen berdasarkan dalil</li>
+            <li>Merancang solusi konkret</li>
+          </ul>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+      <table>
+       <thead>
+        <tr style="border-bottom: solid 1px; border-color: #e9ecef;">
+         <th>Fase 4 : Mengembangkan dan Menyajikan Hasil (15 menit)</th>
+         <th></th>
+        </tr>
+        <tr>
+         <th>Aktivitas Guru</th>
+         <th>Aktivitas Peserta Didik</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          <ul style="list-style: decimal; padding-left: 12px;">
+            <li>Memfasilitasi presentasi kelompok (3 menit/kelompok)</li>
+            <li>Mendorong kelompok lain mengajukan pertanyaan kritis</li>
+            <li>Mencatat poin-poin penting</li>
+          </ul>
+         </td>
+         <td>
+          <ul style="list-style: decimal;">
+            <li>Mempresentasikan hasil analisis:
+                <ol style="list-style:disc; padding-left: 12px;">
+                <li>Identifikasi masalah</li>
+                <li>Dalil yang relevan</li>
+                <li>Analisis berdasarkan prinsip moderasi</li>
+                <li>Solusi yang ditawarkan</li>
+              </ol>
+            </li>
+            <li>Menanggapi pertanyaan dan kritik</li>
+            <li>Memberikan tanggapan pada kelompok lain</li>
+          </ul>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+      <table>
+       <thead>
+        <tr style="border-bottom: solid 1px; border-color: #e9ecef;">
+         <th>Fase 5 : Menganalisis dan Mengevaluasi Proses (5 menit)</th>
+         <th></th>
+        </tr>
+        <tr>
+         <th>Aktivitas Guru</th>
+         <th>Aktivitas Peserta Didik</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          <ul style="list-style: decimal; padding-left: 12px;">
+            <li>Memberikan umpan balik konstruktif pada setiap presentasi</li>
+            <li>Meluruskan miskonsepsi</li>
+            <li>Mengklarifikasi pemahaman dalil</li>
+          </ul>
+         </td>
+         <td>
+          <ul style="list-style: decimal;">
+            <li>Mencatat feedback</li>
+            <li>Melakukan self-assessment</li>
+            <li>Merefleksi proses diskusi</li>
+          </ul>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+
+     <h2 class="section-subtitle">Penutup (20 Menit)</h2>
+     <div class="table-container">
+      <table>
+       <thead>
+        <tr>
+         <th>Tahap</th>
+         <th>Aktivitas Guru</th>
+         <th>Aktivitas Peserta Didik</th>
+         <th>Alokasi</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Penguatan Konsep</td>
+         <td>
+          <ul style="list-style: decimal; padding-left: 12px;">
+            <li>Menyampaikan penguatan materi:
+              <ol style="list-style: disc; padding-left: 24px;">
+                <li>Definisi wasathiyyah</li>
+                <li>4 indikator moderasi beragama</li>
+                <li>Bahaya ekstremisme</li>
+              </ol>
+            </li>
+            <li>Mengaitkan dengan konteks Indonesia dan Pancasila</li>
+          </ul>
+         </td>
+         <td>
+          <ul style="list-style: decimal;">
+            <li>Memperhatikan penjelasan</li>
+            <li>Mencatat poin-poin penting</li>
+            <li>Mengajukan pertanyaan klarifikasi</li>
+          </ul>
+         </td>
+         <td>7 Menit</td>
+        </tr>
+        <tr>
+         <td>Refleksi</td>
+         <td>
+          <ul style="list-style: decimal; padding-left: 12px;">
+            <li>Memandu refleksi dengan pertanyaan:
+              <blockquote><p> "Apa yang kalian pelajari hari ini?"</p></blockquote>
+              <blockquote><p> "Bagaimana kalian akan menerapkan moderasi beragama?"</p></blockquote>
+            </li>
+            <li>Menggunakan exit ticket/Mentimeter</li>
+          </ul>
+         </td>
+         <td>
+          <ul style="list-style: decimal;">
+            <li>Merefleksikan pembelajaran</li>
+            <li>Menuliskan komitmen pribadi</li>
+            <li>Mengisi refleksi digital/tertulis</li>
+          </ul>
+         </td>
+         <td>5 Menit</td>
+        </tr>
+        <tr>
+         <td>Kesimpulan</td>
+         <td>
+          <ul style="list-style: decimal; padding-left: 12px;">
+            <li>Membimbing peserta didik menyimpulkan pembelajaran</li>
+            <li>Menyampaikan tugas: Membuat poster digital "Moderasi Beragama di Sekolah Kita"</li>
+          </ul>
+         </td>
+         <td>
+          <ul style="list-style: decimal;">
+            <li>Menyimpulkan pembelajaran bersama guru</li>
+            <li>Mencatat tugas</li>
+          </ul>
+         </td>
+         <td>5 Menit</td>
+        </tr>
+        <tr>
+         <td>Penutup</td>
+         <td>
+          <ul style="list-style: decimal; padding-left: 12px;">
+            <li>Memimpin doa penutup</li>
+            <li>Salam</li>
+          </ul>
+         </td>
+         <td>
+          <ul style="list-style: decimal;">
+            <li>Berdoa</li>
+            <li>Menjawab salam</li>
+          </ul>
+         </td>
+         <td>3 Menit</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section><!-- HALAMAN 11: ASESMEN -->
+    <section class="page" id="page-11">
+     <h1 class="page-title">Asesmen Pembelajaran</h1>
+     <h2 class="section-subtitle">Asesmen Sikap (Afektif)</h2>
+
+     <h5 class="section-subtitle">A. Observasi Sikap Spiritual dan Sosial</h5>
+     <div class="table-container">
+      <table>
+       <thead>
+        <tr>
+         <th>Aspek</th>
+         <th>Indikator</th>
+         <th>Teknik</th>
+         <th>Instrumen</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Spiritual</td>
+         <td>
+          <ul style="list-style: decimal;">
+            <li>Bersyukur atas keberagaman sebagai rahmat Allah</li>
+            <li>Menghargai perbedaan sebagai sunnatullah</li>
+            <li>Menunjukkan sikap tawadhu' dalam berdiskusi</li>
+          </ul>
+         </td>
+         <td>Observasi selama pembelajaran</td>
+         <td>Jurnal Observasi Guru</td>
+        </tr>
+        <tr>
+         <td>Soial</td>
+         <td>
+           <ul style="list-style: decimal;">
+            <li>Toleran terhadap perbedaan pendapat</li>
+            <li>Menghargai pendapat teman</li>
+            <li>Bekerja sama dalam kelompok</li>
+            <li>Tidak memonopoli diskusi</li>
+          </ul>
+         </td>
+         <td>Observasi & peer peer assessment</td>
+         <td>Lembar observasi sikap</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <h5 class="section-subtitle">B. Rubrik Penilaian Sikap</h5>
+     <div class="table-container">
+      <table>
+       <thead>
+        <tr>
+         <th>Skor</th>
+         <th>Kriteria</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>4 (Sangat Baik)</td>
+         <td>Selalu menunjukkan sikap toleran, menghargai perbedaan, aktif berkolaborasi, dan konsisten berakhlak mulia</td>
+        </tr>
+        <tr>
+         <td>3 (Baik)</td>
+         <td>Sering menunjukkan sikap positif namun kadang perlu diingatkan</td>
+        </tr>
+        <tr>
+         <td>2 (Cukup)</td>
+         <td>Kadang-kadang menunjukkan sikap positif, sering perlu bimbingan</td>
+        </tr>
+        <tr>
+         <td>1 (Perlu Bimbingan)</td>
+         <td>Jarang menunjukkan sikap positif, perlu pendampingan intensif</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+
+
+     <h2 class="section-subtitle">Asesmen Pengetahuan (Kognitif)</h2>
+      <div class="table-container">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Tes Tertulis (Bobot 60%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Soal Pilihan Ganda Kompleks (PGK):</strong></td>
+            </tr>
+            <tr>
+              <td>
+                    <li style="list-style: none;">
+                    <ol>
+                        <li>
+                          Perhatikan pernyataan-pernyataan berikut:
+                          <ol style="list-style: inside; padding-left: 12px;">
+                            <li>Mengambil jalan tengah dalam beragama</li>
+                            <li>Memaksakan pendapat kepada orang lain</li>
+                            <li>Toleran terhadap perbedaan</li>
+                            <li>Mengkafirkan yang berbeda mazhab</li>
+                          </ol>
+
+                          Yang merupakan ciri-ciri moderasi beragama adalah...
+                          <ul>
+                            <li>A. 1 dan 2</li>
+                            <li>B. 1 dan 3 ✓</li>
+                            <li>C. 2 dan 3</li>
+                            <li>D. 2 dan 4</li>
+                            <li>E. 3 dan 4</li>
+                          </ul>
+                        </li>
+                      </ol>
+                    </li>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Soal Uraian (Essay):</strong></td>
+            </tr>
+            <tr>
+              <td>
+                    <li style="list-style: none;">
+                      <ol style="list-style: decimal; padding-left: 24px;">
+                        <li>
+                          Jelaskan makna QS. Al-Baqarah [2]: 143 terkait konsep umat wasathan dan relevansinya dengan konteks Indonesia yang majemuk!
+                          <i>(Skor: 15)</i>
+                        </li>
+                        <li>
+                          Analisis hubungan antara moderasi beragama dengan prinsip Pancasila, khususnya sila pertama dan ketiga! Berikan contoh konkret!
+                          <i>(Skor: 20)</i>
+                        </li>
+                        <li>
+                          Identifikasi 4 indikator moderasi beragama menurut Kementerian Agama RI dan berikan contoh implementasinya di lingkungan sekolah!
+                          <i>(Skor: 20)</i>
+                        </li>
+                      </ol>
+                    </li>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Tes Lisan (Bobot 20%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                    <li style="list-style: none;"><strong>Pertanyaan reflektif:</strong>
+                      <ul>
+                        <li><q>Jelaskan dengan bahasamu sendiri apa itu wasathiyyah!</q></li>
+                        <li><q>Berikan contoh sikap moderat yang bisa kamu lakukan besok!</q></li>
+                      </ul>
+                    </li>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+
+     <h2 class="section-subtitle">Asesmen Keterampilan (Psikomotor)</h2>
+     <h5 class="section-subtitle">A.	Penilaian Presentasi Kelompok (Bobot 20%)</h5>
+     <div class="table-container">
+      <table>
+       <thead>
+        <tr>
+         <th>Aspek</th>
+         <th>4 (Sangat Baik)</th>
+         <th>3 (Baik)</th>
+         <th>2 (Cukup)</th>
+         <th>1 (Kurang)</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Analisi Kasus</td>
+         <td>Analisis mendalam, komprehensif, dan kritis</td>
+         <td>Analisis cukup mendalam dan jelas</td>
+         <td>Analisis sederhana, kurang mendalam</td>
+         <td>Analisis tidak jelas</td>
+        </tr>
+        <tr>
+         <td>Penggunaan Dalil</td>
+         <td>Dalil tepat, relevan, lengkap dengan terjemahan dan tafsir</td>
+         <td>Dalil tepat dan relevan dengan terjemahan</td>
+         <td>Dalil kurang tepat atau tidak ada terjemahan</td>
+         <td>Dalil tidak relevan</td>
+        </tr>
+        <tr>
+         <td>Solusi</td>
+         <td>Solusi kreatif, aplikatif, dan realistis</td>
+         <td>Solusi aplikatif dan cukup realistis</td>
+         <td>Solusi kurang aplikatif</td>
+         <td>Solusi tidak realistis</td>
+        </tr>
+        <tr>
+         <td>Komunikasi</td>
+         <td>Jelas, sistematis, percaya diri, dan interaktif</td>
+         <td>Cukup jelas dan sistematis</td>
+         <td>Kurang jelas, kurang sistematis</td>
+         <td>Tidak jelas</td>
+        </tr>
+        <tr>
+         <td>Kerja Sama</td>
+         <td>Semua anggota berkontribusi aktif dan merata</td>
+         <td>Sebagian besar anggota berkontribusi</td>
+         <td>Hanya beberapa anggota aktif</td>
+         <td>Didominasi 1-2 orang</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <h5 class="section-subtitle">B.	Penilaian Produk: Poster Digital (Tugas)</h5>
+     <div class="table-container">
+      <table>
+       <thead>
+        <tr>
+         <th>Krieria</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Kreativitas dan estetika </td>
+        </tr>
+        <tr>
+         <td>Ketepatan konten (dalil, prinsip moderasi) </td>
+        </tr>
+        <tr>
+         <td>Relevansi dengan konteks sekolah </td>
+        </tr>
+        <tr>
+         <td>Pesan yang komunikatif</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+
+    </section><!-- HALAMAN 12: REFLEKSI GURU -->
+    <section class="page" id="page-12">
+     <h1 class="page-title">Refleksi Guru</h1>
+     <h2 class="section-subtitle">Aspek yang Berhasil</h2>
+     <div class="text-placeholder">
+      Peserta didik menunjukkan antusiasme tinggi dalam diskusi kasus kontemporer, menunjukkan bahwa pembelajaran kontekstual efektif meningkatkan engagement.
+     </div>
+     <div class="text-placeholder">
+      Sebagian besar kelompok (5 dari 6 kelompok) mampu mengaitkan dalil Al-Qur'an dan Hadis dengan fenomena radikalisme secara tepat dan kritis.
+     </div>
+     <div class="text-placeholder">
+      Penggunaan video dan studi kasus nyata berhasil memicu pertanyaan-pertanyaan reflektif dan analisis mendalam.
+     </div>
+     <div class="text-placeholder">
+      Sikap toleransi dan keterbukaan terhadap perbedaan pendapat terlihat meningkat selama diskusi kelompok.
+     </div>
+
+     <h2 class="section-subtitle">Aspek yang Perlu Perbaikan</h2>
+     <div class="text-placeholder">
+      Manajemen Waktu: Fase diskusi kelompok melebihi alokasi waktu 5 menit karena antusiasme peserta didik. Perlu pengaturan waktu yang lebih ketat dengan timer visual.
+     </div>
+     <div class="text-placeholder">
+      Partisipasi Merata: Masih terdapat 4-5 peserta didik yang kurang aktif dalam diskusi kelompok, cenderung pasif dan mengandalkan teman. Perlu strategi untuk memastikan setiap peserta didik berkontribusi (misal: assigned roles yang lebih jelas).
+     </div>
+     <div class="text-placeholder">
+      Kemampuan Menafsirkan Dalil: Beberapa peserta didik masih kesulitan memahami konteks ayat dan hadis secara komprehensif. Perlu penguatan literasi tafsir dengan menyediakan sumber tafsir yang mudah dipahami.
+     </div>
+     <div class="text-placeholder">
+      Literasi Digital: Perlu pendampingan lebih intensif dalam mengevaluasi kredibilitas sumber informasi keagamaan dari internet.
+     </div>
+
+     <h2 class="section-subtitle">Refleksi Pedagogis</h2>
+     <div class="text-placeholder">
+      Isu-isu kontemporer (media sosial, radikalisme) sangat menarik minat peserta didik untuk belajar.
+     </div>
+     <div class="text-placeholder">
+      Model PBL sangat efektif untuk materi moderasi beragama karena mendorong critical thinking dan problem-solving.
+     </div>
+     <div class="text-placeholder">
+      Peserta didik Fase F memiliki kemampuan analisis yang baik jika diberikan scaffolding yang tepat.
+     </div>
+
+     <h2 class="section-subtitle">Catatan Khusus</h2>
+     <div class="text-placeholder">
+      Peserta didik dengan nama [inisial] menunjukkan pemahaman konseptual yang sangat baik dan kemampuan argumentasi yang kuat. Perlu diberikan pengayaan berupa studi kasus yang lebih kompleks.
+     </div>
+     <div class="text-placeholder">
+      Peserta didik dengan nama [inisial] masih menunjukkan sikap eksklusif dan perlu pendampingan individual untuk membangun perspektif yang lebih moderat dan inklusif.
+     </div>
+
+    </section><!-- HALAMAN 13: TINDAK LANJUT -->
+    <section class="page" id="page-13">
+     <h1 class="page-title">Tindak Lanjut</h1>
+     <h2 class="section-subtitle">1.	Remedial (Untuk peserta didik yang belum mencapai KKM)</h2>
+     <div class="text-placeholder-kh">
+      Kriteria : Nilai <75 <br>
+      Bentuk Remedial :
+      <ol class="list-bullet">
+          <li>Konsultasi Individual
+            <ul class="nested-list">
+              <li>Identifikasi kesulitan belajar</li>
+              <li>Penjelasan ulang konsep wasathiyyah dengan pendekatan berbeda</li>
+            </ul>
+          </li>
+          <li>Pembelajaran Tambahan
+            <ul class="nested-list">
+              <li>Pemberian modul sederhana tentang moderasi beragama</li>
+              <li>Video pembelajaran dengan penjelasan lebih detail</li>
+            </ul>
+          </li>
+          <li>Tugas Terstruktur 
+            <ul class="nested-list">
+              <li>Membuat mind map konsep moderasi beragama</li>
+              <li>Menganalisis 1 kasus sederhana dengan panduan guru</li>
+              <li>Mencari 3 dalil tentang toleransi dengan terjemahan dan penjelasan singkat</li>
+            </ul>
+          </li>
+          <li>Tes Remedial 
+            <ul class="nested-list">
+              <li>Tes tertulis dengan soal serupa namun lebih sederhana</li>
+              <li>Target: Mencapai nilai minimal KKM (75)</li>
+            </ul>
+          </li>
+        </ol>
+        Waktu: 1 x 60 menit di luar jam pelajaran
+     </div> 
+     <h2 class="section-subtitle">2.	Pengayaan (Untuk peserta didik yang sudah mencapai/melampaui KKM)</h2>
+     <div class="text-placeholder-kh">
+      Kriteria : Nilai >85 <br>
+      Bentuk Pengayaan :
+      <ol class="list-bullet">
+          <li>Proyek Penelitian Sederhana: 
+            <ul class="nested-list">
+              <li>Meneliti praktik moderasi beragama di komunitas lokal (masjid, pesantren, organisasi Islam)</li>
+              <li>Mewawancarai tokoh agama lokal tentang pendekatan moderat</li>
+              <li>Membuat laporan mini dengan analisis kritis</li>
+            </ul>
+          </li>
+          <li>Tugas Kreatif: 
+            <ul class="nested-list">
+              <li>Membuat video edukatif (2-3 menit) tentang moderasi beragama untuk media sosial</li>
+              <li>Menulis artikel opini tentang "Peran Gen Z dalam Moderasi Beragama" untuk majalah sekolah</li>
+              <li>Membuat podcast/infografis interaktif</li>
+            </ul>
+          </li>
+          <li>Studi Kasus Kompleks: 
+            <ul class="nested-list">
+              <li>Menganalisis kasus internasional: ISIS, Taliban, vs Islam moderat di Indonesia</li>
+              <li>Membandingkan konsep wasathiyyah dengan moderation dalam agama lain</li>
+              <li>Mempelajari buku "Moderasi Beragama" Kemenag RI secara mendalam</li>
+            </ul>
+          </li>
+          <li>Peran Sebagai Tutor Sebaya: 
+            <ul class="nested-list">
+              <li>Membantu teman yang remedial</li>
+              <li>Menjadi fasilitator diskusi di kelas</li>
+            </ul>
+          </li>
+        </ol>
+        Waktu: Fleksibel, dipresentasikan pada pertemuan berikutnya
+     </div>
+
+    </section><!-- HALAMAN 14: PROGRAM BERKELANJUTAN -->
+    <section class="page" id="page-14">
+     <h1 class="page-title">Program Berkelanjutan</h1>
+     <ul class="list-bullet">
+      <li>Gerakan Moderasi Beragama di Sekolah
+        <ul class="nested-list">
+          <li>Membentuk "Tim Duta Moderasi" dari peserta didik</li>
+          <li>Campaign anti-intoleransi dan anti-radikalisme</li>
+          <li>Peringatan hari toleransi internasional (16 November)</li>
+        </ul>
+      </li>
+      <li>Literasi Digital Keagamaan
+        <ul class="nested-list">
+          <li>Workshop memilah konten keagamaan yang kredibel</li>
+          <li>Kolaborasi dengan guru BK untuk pendampingan</li>
+        </ul>
+      </li>
+
+     </ul>
+    </section><!-- HALAMAN 15: LAMPIRAN -->
+    <section class="page" id="page-15">
+     <h1 class="page-title">Lampiran</h1>
+     <h2 class="section-subtitle">Lampiran 1: Lembar Kerja Peserta Didik (LKPD)</h2>
+     <div style="width:100%; height:auto;">
+      <embed
+      src="L1 - PORTOFOLIO DESAIN PEMBELAJARAN PAI.pdf"
+      type="application/pdf"
+      width="100%"
+      height="1200px"
+      style="border:none;" />
+     </div>
+     <h2 class="section-subtitle">Rubrik Penilaian LKPD</h2>
+     <div class="table-container">
+      <table>
+       <thead>
+        <tr>
+         <th>Aspek</th>
+         <th>Skor 1</th>
+         <th>Skor 2</th>
+         <th>Skor 3</th>
+         <th>Skor 4</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Identifikasi Masalah</td>
+         <td>Jelas, detail, multi-dimensi</td>
+         <td>Jelas & detail</td>
+         <td>Cukup Jelas</td>
+         <td>Kurang Jelas</td>
+        </tr>
+        <tr>
+         <td>Analisis Penyimpangan</td>
+         <td>Komprehensif & mendalam</td>
+         <td>Cukup mendalam</td>
+         <td>Sederhana</td>
+         <td>Tidak tepat</td>
+        </tr>
+        <tr>
+         <td>Penggunaan Dalil</td>
+         <td>Tepat, lengkap, relevan</td>
+         <td>Tepat & relevan</td>
+         <td>Kurang lengkap</td>
+         <td>Tidak tepat</td>
+        </tr>
+        <tr>
+         <td>Solusi</td>
+         <td>Kreatif, aplikatif, realistis</td>
+         <td>Aplikatif & realistis</td>
+         <td>Kurang aplikatif</td>
+         <td>Tidak realistis</td>
+        </tr>
+        <tr>
+         <td>Presentasi LKPD</td>
+         <td>Rapi, sistematis, lengkap</td>
+         <td>Rapi & sistematis</td>
+         <td>Cukup rapi</td>
+         <td>Kurang rapi</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: "PORTOFOLIO DESAIN PEMBELAJARAN PAI",
+      subtitle: "Moderasi Beragama dalam Konteks Keberagaman Indonesia",
+      background_color: "#ffffff",
+      sidebar_color: "#34495e",
+      accent_color: "#3498db",
+      text_color: "#2c3e50",
+      font_family: "Crimson Text",
+      font_size: 16
+    };
+
+    const config = window.elementSdk?.config || defaultConfig;
+
+    // Navigation functionality
+    const navItems = document.querySelectorAll('.nav-item');
+    const pages = document.querySelectorAll('.page');
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const pageNum = item.getAttribute('data-page');
+        
+        // Update active states
+        navItems.forEach(nav => nav.classList.remove('active'));
+        item.classList.add('active');
+        
+        // Show selected page
+        pages.forEach(page => page.classList.remove('active'));
+        document.getElementById(`page-${pageNum}`).classList.add('active');
+        
+        // Scroll to top
+        document.querySelector('.main-content').scrollTop = 0;
+      });
+    });
+
+    async function onConfigChange(config) {
+      const mainTitle = document.getElementById('mainTitle');
+      const subtitle = document.getElementById('subtitle');
+      const mainContent = document.querySelector('.main-content');
+      const sidebar = document.querySelector('.sidebar');
+
+      if (mainTitle) {
+        mainTitle.textContent = config.main_title || defaultConfig.main_title;
+      }
+      if (subtitle) {
+        subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+      }
+
+      // Apply colors
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const sidebarColor = config.sidebar_color || defaultConfig.sidebar_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+
+      if (mainContent) {
+        mainContent.style.background = bgColor;
+        mainContent.style.color = textColor;
+      }
+      if (sidebar) {
+        sidebar.style.background = sidebarColor;
+      }
+
+      // Apply accent color to borders and highlights
+      document.documentElement.style.setProperty('--accent-color', accentColor);
+
+      // Apply font
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Georgia, serif';
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+      // Apply font size
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = `${baseSize}px`;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk?.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.sidebar_color || defaultConfig.sidebar_color,
+            set: (value) => {
+              config.sidebar_color = value;
+              window.elementSdk?.setConfig({ sidebar_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk?.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              window.elementSdk?.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk?.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk?.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["main_title", config.main_title || defaultConfig.main_title],
+        ["subtitle", config.subtitle || defaultConfig.subtitle]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Initial render
+    onConfigChange(config);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bea9c2b375ad976',t:'MTc2ODUzNTAyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
